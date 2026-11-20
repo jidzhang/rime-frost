@@ -99,9 +99,13 @@ engine:
     - simplifier@mars                               #火星文
     - uniquifier                                    # 去重
 
-# 2026-10-27：产品不再随包 7MB zh-moqi 小 gram（用户拍板删除），此处默认 language
-# 会造成每次部署报 "failed to load grammar database: zh-moqi"。产品装有大模型时由
-# local_behavior 生成的 patch 显式写入 grammar/language；无模型时本块留空：
+# language 不设默认值（2026-11-20 复核）：五档各带自己的 gram（standard=zh-moqi
+# 9MB / lite=zh-moqi-lite 1.1MB essay 裁剪 / wiki 30.6MB / essay 206MB / wanxiang
+# 399MB），部署时 local_behavior 按内容哈希识别出厂 gram 并在 patch 里显式写
+# grammar/language + 档位罚分。schema 若默认 zh-moqi，其余四档 data 里没有这个
+# 文件，一旦走到默认（grammar_model=off 或 gram 缺失）部署即报
+# "failed to load grammar database: zh-moqi"。上游 2026-11-17 曾改回默认值，合并
+# 时保留我方留空。
 grammar:
   non_collocation_penalty: -4           # 无 language 时本块不生效，保留供将来默认值参考
 
