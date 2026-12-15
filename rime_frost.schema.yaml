@@ -1,6 +1,13 @@
 # Rime schema
 # encoding: utf-8
 
+# 墨奇产品补丁链（2026-12-14 定案）：产品动态补丁（gram/纠错/前缀惯性等）
+# 由 MoqiDaemon 写入用户目录的 moqi_runtime.yaml（托管文件）；本文件不再
+# 经手 rime_frost.custom.yaml——它完全归用户，放这里仅作显式挂接。
+# 列表按序应用、后者胜：用户文件对同键有一票否决权；缺文件（?）静默跳过。
+__patch:
+  - moqi_runtime:/patch?
+  - rime_frost.custom:/patch?
 
 # 方案说明
 schema:
